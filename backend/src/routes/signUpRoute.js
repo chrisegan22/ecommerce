@@ -13,6 +13,8 @@ export const signUpRoute = {
         if(!email || !password || !firstName || !lastName || !location) 
             return res.sendStatus(500);
 
+        const db = getDbConnection(`ecommerce`)
+
         const user = await db.collection("users").findOne({email});
         if(user) return res.sendStatus(409);
 
@@ -26,10 +28,13 @@ export const signUpRoute = {
         // console.log(`Password: ${password}\nSalt: ${salt}\nHash: ${hash}`);
         // console.log(`Email: ${email}, password: ${password}`);
 
-         const db = getDbConnection(`ecommerce`)
          const result = await db.collection("users").insertOne({
+            firstName,
+            lastName,
+            location,
             email,
             passwordHash,
+            createdAt: new Date(),
         });
 
         if(!result) return res.sendStatus(500);

@@ -15,7 +15,7 @@ export const signInRoute = {
         const user = await db.collection("users").findOne({email});
         if(!user) return res.status(400).json({message: "Unable to sign in...."});
 
-        const { passwordHash, uid } = user;
+        const { passwordHash, uid, firstName } = user;
         const isCorrect = await bcrypt.compare(password, passwordHash);
 
         if(!isCorrect) 
@@ -28,7 +28,7 @@ export const signInRoute = {
             (error, token)=> {
                 if(error) return res.sendStatus(500);
                 
-                return res.status(200).json({ token });
+                return res.status(200).json({ token, firstName });
             }
         );
 

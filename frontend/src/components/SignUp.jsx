@@ -12,6 +12,35 @@ export const SignUp = ()=>{
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+    const onSignUpClicked = async () => {
+    console.log("Sign Up clicked");
+
+    const response = await fetch("http://localhost:8080/api/signup", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            email,
+            firstName,
+            lastName,
+            location,
+            password,
+        }),
+    });
+
+    console.log("Response Status:", response.status);
+
+    const body = await response.json();
+
+    localStorage.setItem("token", body.token);
+    localStorage.setItem("firstName", firstName);
+
+    setVisibility(false);
+
+    console.log("User signed up successfully");
+    };
+
     if(!isVisible) 
         return <button onClick={() => setVisibility(true)}>Sign Up</button>;
 
@@ -33,7 +62,7 @@ export const SignUp = ()=>{
             type="password"
             />
 
-            <button>Sign Up</button>
+            <button onClick={onSignUpClicked}>Sign Up</button>
         </Modal> 
     );
 };

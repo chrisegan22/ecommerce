@@ -7,6 +7,26 @@ export const LogIn = ()=> {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+    const onLogInClicked = async () => {
+    const response = await fetch("http://localhost:8080/api/sign-in", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            email,
+            password,
+        }),
+    });
+
+    const body = await response.json();
+
+    localStorage.setItem("token", body.token);
+    localStorage.setItem("firstName", body.firstName);
+
+    window.location.reload();
+};
+
     if(!isVisible) 
         return <button onClick={() => setVisibility(true)}>Log In</button>;
 
@@ -19,7 +39,7 @@ export const LogIn = ()=> {
                 value={password}
                 type="password" 
             />
-            <button>Log In</button>
+            <button onClick={onLogInClicked}>Log In</button>
         </Modal>
     );
 };

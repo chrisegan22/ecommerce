@@ -31,6 +31,11 @@ function App() {
     0
   );
 
+  const averageOrderValue =
+    totalOrders > 0
+      ? totalRevenue / totalOrders
+      : 0;
+
   useEffect(() => {
     const loadOrders = async () => {
       const userEmail = localStorage.getItem("email");
@@ -147,6 +152,34 @@ function App() {
         </div>
       </div>
 
+      <div
+        style={{
+          padding: "20px",
+          minWidth: "180px",
+          border: "1px solid lightgray",
+          borderRadius: "8px",
+        }}
+      >
+        <div style={{ textAlign: "center" }}>
+          <div style={{ fontSize: "24px" }}>📈</div>
+          <div>Average Order Value</div>
+          <div
+            style={{
+              fontSize: "24px",
+              fontWeight: "bold",
+              marginTop: "10px",
+            }}
+          >
+            {
+              new Intl.NumberFormat("nl-NL", {
+                style: "currency",
+                currency: "EUR",
+              }).format(averageOrderValue)
+            }
+          </div>
+        </div>
+      </div>
+
       <input
         type="text"
         placeholder="🔍 Search products..."
@@ -207,7 +240,7 @@ function App() {
 
       </Row>
       <Column>
-        <h2>Order History</h2>
+        <h2>📋 Order History</h2>
 
         {orders.length === 0 ? (
           <p>No orders yet.</p>

@@ -18,59 +18,89 @@ export const SiteHeader = ({
 
     return (
         <Column>
-            <Row>
-                <h1>Ecommerce App</h1>
+            <div
+                style={{
+                    textAlign: "center",
+                    marginBottom: "20px",
+                }}
+            >
+                <h1
+                    style={{
+                        marginBottom: "5px",
+                    }}
+                >
+                    Ecommerce App
+                </h1>
 
-                <Row>
-                    <button onClick={() => setShowCart(!showCart)}>
-                        🛒 {cartItems.length}
-                    </button>
+                <p
+                    style={{
+                        color: "#aaa",
+                        margin: 0,
+                        fontSize: "16px",
+                    }}
+                >
+                    Full-Stack MERN + Azure Portfolio Project
+                </p>
+            </div>
 
-                    {token ? (
-                        <>
-                            <button
-                                disabled
-                                style={{ color: "white" }}
-                            >
-                                👋 Welcome {firstName}
-                            </button>
+            <Row
+                style={{
+                    justifyContent: "center",
+                    gap: "10px",
+                }}
+            >
+                <button onClick={() => setShowCart(!showCart)}>
+                    🛒 {cartItems.length}
+                </button>
 
-                            <button
-                                onClick={() => {
-                                    localStorage.removeItem("token");
-                                    localStorage.removeItem("firstName");
-                                    window.location.reload();
-                                }}
-                            >
-                                Logout
-                            </button>
-                        </>
-                    ) : (
-                        <>
-                            <SignUp />
-                            <LogIn />
-                        </>
-                    )}
-                </Row>
+                {token ? (
+                    <>
+                        <button
+                            disabled
+                            style={{ color: "white" }}
+                        >
+                            👋 Welcome {firstName}
+                        </button>
+
+                        <button
+                            onClick={() => {
+                                localStorage.removeItem("token");
+                                localStorage.removeItem("firstName");
+                                window.location.reload();
+                            }}
+                        >
+                            Logout
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <SignUp />
+                        <LogIn />
+                    </>
+                )}
             </Row>
 
-            {orderPlaced && (
-                <h3 style={{ color: "#4CAF50", textAlign: "center" }}>
-                    ✅ Thank you for your order!
-                </h3>
-            )}
+            {
+                orderPlaced && (
+                    <h3 style={{ color: "#4CAF50", textAlign: "center" }}>
+                        ✅ Thank you for your order!
+                    </h3>
+                )
+            }
 
-            {showCart && (
-                <Cart
-                    cartItems={cartItems}
-                    setCartItems={setCartItems}
-                    setOrderPlaced={setOrderPlaced}
-                    setShowCart={setShowCart}
-                    orders={orders}
-                    setOrders={setOrders}
-                />
-            )}
-        </Column>
+            {
+                showCart && (
+                    <Cart
+                        cartItems={cartItems}
+                        setCartItems={setCartItems}
+                        setOrderPlaced={setOrderPlaced}
+                        setShowCart={setShowCart}
+                        orders={orders}
+                        setOrders={setOrders}
+                    />
+                )
+            }
+        </Column >
     );
 };
 

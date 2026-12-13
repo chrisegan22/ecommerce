@@ -23,6 +23,7 @@ export const LogIn = ()=> {
 
     localStorage.setItem("token", body.token);
     localStorage.setItem("firstName", body.firstName);
+    localStorage.setItem("email", email);
 
     window.location.reload();
 };

@@ -6,6 +6,64 @@ export const Cart = ({
     orders,
     setOrders,
 }) => {
+
+    const placeOrder = async () => {
+        const total = cartItems.reduce(
+            (total, item) => total + item.price,
+            0
+        );
+
+        const userEmail = localStorage.getItem("email");
+
+        const response = await fetch(
+            "http://localhost:8080/api/orders",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    userEmail,
+                    items: cartItems,
+                    total,
+                }),
+            }
+        );
+
+        console.log(await response.json());
+
+        setOrders([
+            ...orders,
+            {
+                items: cartItems,
+                total,
+                date: new Date().toLocaleString(),
+            },
+        ]);
+
+        setCartItems([]);
+        setOrderPlaced(true);
+        setShowCart(false);
+
+        setTimeout(() => {
+            setOrderPlaced(false);
+        }, 3000);
+    };
+
+    const groupedCartItems = Object.values(
+        cartItems.reduce((acc, item) => {
+            if (!acc[item.id]) {
+                acc[item.id] = {
+                    ...item,
+                    quantity: 0,
+                };
+            }
+
+            acc[item.id].quantity += 1;
+
+            return acc;
+        }, {})
+    );
     return (
         <div
             style={{
@@ -24,9 +82,9 @@ export const Cart = ({
                 <p>Your cart is empty.</p>
             ) : (
                 <>
-                    {cartItems.map((item, index) => (
+                    {groupedCartItems.map((item) => (
                         <div
-                            key={index}
+                            key={item.id}
                             style={{
                                 display: "flex",
                                 justifyContent: "center",
@@ -36,24 +94,42 @@ export const Cart = ({
                             }}
                         >
                             <span>
-                                {item.title} - {
+                                {item.title} x{item.quantity} - {
                                     new Intl.NumberFormat("nl-NL", {
                                         style: "currency",
                                         currency: "EUR",
-                                    }).format(item.price)
+                                    }).format(item.price * item.quantity)
                                 }
                             </span>
 
                             <button
                                 onClick={() => {
-                                    setCartItems(
-                                        cartItems.filter(
-                                            (_, i) => i !== index
-                                        )
+                                    const itemIndex = cartItems.findIndex(
+                                        (cartItem) => cartItem.id === item.id
                                     );
+
+                                    if (itemIndex === -1) return;
+
+                                    const updatedCart = [...cartItems];
+
+                                    updatedCart.splice(itemIndex, 1);
+
+                                    setCartItems(updatedCart);
                                 }}
                             >
-                                Remove
+                                ➖
+                            </button>
+                            <button
+                                onClick={() => {
+                                    setCartItems([
+                                        ...cartItems,
+                                        {
+                                            ...item,
+                                        },
+                                    ]);
+                                }}
+                            >
+                                ➕
                             </button>
                         </div>
                     ))}
@@ -82,22 +158,7 @@ export const Cart = ({
             <button
                 style={{ marginLeft: "10px" }}
                 disabled={cartItems.length === 0}
-                onClick={() => {
-                    setOrders([
-                        ...orders,
-                        {
-                            items: cartItems,
-                            date: new Date().toLocaleString(),
-                        },
-                    ]);
-                    setCartItems([]);
-                    setOrderPlaced(true);
-                    setShowCart(false);
-
-                    setTimeout(() => {
-                        setOrderPlaced(false);
-                    }, 3000);
-                }}
+                onClick={placeOrder}
             >
                 Checkout
             </button>

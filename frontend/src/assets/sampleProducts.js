@@ -12,6 +12,7 @@ export const sampleProductsList = [
     imageSource: Glasses,
     price: 80,
     availability: true,
+    category: "Accessories",
   },
   {
     id: "2",
@@ -20,6 +21,7 @@ export const sampleProductsList = [
     imageSource: Pencil,
     price: 2,
     availability: true,
+    category: "Stationery",
   },
   {
     id: "3",
@@ -28,6 +30,7 @@ export const sampleProductsList = [
     imageSource: Marker,
     price: 10,
     availability: false,
+    category: "Stationery",
   },
   {
     id: "4",
@@ -36,6 +39,7 @@ export const sampleProductsList = [
     imageSource: Book,
     price: 20,
     availability: true,
+    category: "Books",
   },
   {
     id: "5",
@@ -44,6 +48,7 @@ export const sampleProductsList = [
     imageSource: Camera,
     price: 500,
     availability: true,
+    category: "Electronics",
   },
-  
+
 ];

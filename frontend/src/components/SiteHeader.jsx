@@ -1,5 +1,5 @@
 import { Column } from "./Column";
-import { LogIn } from "./Login";
+import { LogIn } from "./LogIn";
 import { Row } from "./Row";
 import { SignUp } from "./SignUp";
 import { useState } from "react";

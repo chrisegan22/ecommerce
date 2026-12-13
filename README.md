@@ -1,89 +1,138 @@
 # E-Commerce Azure Project
 
-## Project Overview
+## Overview
 
-This project is a full-stack e-commerce application built with React, Node.js, Express, MongoDB Atlas, and Microsoft Azure.
+This project is a full-stack MERN e-commerce application built using React, Node.js, Express, MongoDB Atlas and Microsoft Azure.
 
-The goal is to create a cloud-hosted online shopping platform that demonstrates:
+The application demonstrates modern full-stack development, authentication, database integration, cloud deployment and Infrastructure as Code (IaC) concepts.
 
-- Frontend development with React
-- Backend API development with Express
-- User authentication with JWT
-- MongoDB Atlas database integration
-- Shopping cart functionality
-- Cloud deployment using Microsoft Azure
-- Source control using Git and GitHub
+The project has been successfully deployed to Microsoft Azure and serves as a practical portfolio project showcasing software development, cloud engineering and DevOps skills.
 
 ---
 
-## Current Features
+## Project Outcome
+
+✅ Full-stack MERN application deployed to Microsoft Azure
+
+✅ React frontend deployed using Docker
+
+✅ Node.js / Express backend operational
+
+✅ MongoDB Atlas integration complete
+
+✅ User authentication functional
+
+✅ Shopping cart functionality operational
+
+✅ Order management functionality operational
+
+✅ Public cloud deployment successful
+
+✅ Terraform-managed infrastructure
+
+---
+
+## Related Infrastructure
+
+The Azure infrastructure used to host this application is maintained in a separate repository:
+
+### Infrastructure Repository
+
+https://github.com/chrisegan22/ecommerce-infrastructure
+
+The infrastructure repository contains:
+
+- Terraform Infrastructure as Code
+- Azure Resources
+- Network Configuration
+- Virtual Machine Configuration
+- Docker Deployment Documentation
+- Architecture Diagrams
+- GitHub Actions Workflows
+
+---
+
+## Features
 
 ### Authentication
 
-✅ User registration
+✅ User Registration
 
-✅ User login
+✅ User Login
 
-✅ JWT authentication
+✅ JWT Authentication
 
-✅ Persistent login
+✅ Persistent Login
 
-✅ Logout functionality
+✅ Logout Functionality
 
-✅ Personalised welcome message
+✅ Personalised Welcome Message
 
 ---
 
 ### Shopping Cart
 
-✅ Add products to cart
+✅ Add Products to Cart
 
-✅ Remove individual products
+✅ Remove Individual Products
 
-✅ Clear entire cart
+✅ Clear Cart
 
-✅ View cart contents
+✅ Cart Item Counter
 
-✅ Cart item counter
+✅ Cart Total Calculation
 
-✅ Cart total calculation
+✅ Persistent Cart Storage
 
-✅ Cart survives browser refresh
+✅ Cart Survives Browser Refresh
 
-✅ Checkout functionality
+✅ Checkout Functionality
 
-✅ Order confirmation message
+✅ Order Confirmation
 
 ---
 
-## Planned Features
-
 ### Order Management
 
-- Order history
-- Saved customer orders
-- Persistent order storage
+✅ Create Orders
 
-### Product Management
+✅ Store Orders in MongoDB Atlas
 
-- Products stored in MongoDB Atlas
-- Product API endpoints
-- Category filtering
-- Product search
+✅ Retrieve Previous Orders
 
-### User Experience
+✅ Order History Display
 
-- Responsive design
-- Improved styling
-- Product details page
-- Checkout confirmation page
+---
 
-### Azure Deployment
+### Product Features
 
-- Azure Virtual Machine hosting
-- Production configuration
-- Environment variable management
-- Public access deployment
+✅ Product Catalogue
+
+✅ Product Search
+
+✅ Product Statistics Dashboard
+
+✅ Product Filtering
+
+✅ Dynamic Product Cards
+
+---
+
+### Cloud Deployment
+
+✅ Azure Hosting
+
+✅ Docker Deployment
+
+✅ MongoDB Atlas Integration
+
+✅ Node.js Backend Deployment
+
+✅ Environment Variable Configuration
+
+✅ Network Security Configuration
+
+✅ Public Application Access
 
 ---
 
@@ -94,6 +143,7 @@ The goal is to create a cloud-hosted online shopping platform that demonstrates:
 - React
 - JavaScript
 - CSS
+- Vite
 
 ### Backend
 
@@ -109,44 +159,183 @@ The goal is to create a cloud-hosted online shopping platform that demonstrates:
 - JWT
 - bcrypt
 
-### Cloud
+### Cloud & Hosting
 
 - Microsoft Azure
+- Ubuntu Linux
+- Docker
 
-### Source Control
+### DevOps & Infrastructure
 
+- Terraform
+- GitHub Actions
 - Git
 - GitHub
 
 ---
 
-## Future End Product
+## Architecture
 
-The completed application will allow users to:
+### Application Architecture
 
-1. Register and log into an account.
-2. Browse products stored in MongoDB.
-3. Add products to a shopping cart.
-4. Manage cart contents.
-5. Complete the checkout process.
-6. View previous orders.
-7. Access the application through Microsoft Azure.
+```text
+User Browser
+        │
+        ▼
+React Frontend
+        │
+        ▼
+Node.js / Express API
+        │
+        ▼
+MongoDB Atlas
+```
+
+### Deployment Architecture
+
+```text
+Microsoft Azure
+        │
+        ▼
+Ubuntu Virtual Machine
+        │
+ ┌──────┴──────┐
+ ▼             ▼
+Docker      Node.js API
+Frontend         │
+                 ▼
+          MongoDB Atlas
+```
+
+Infrastructure details are available in the companion repository:
+
+https://github.com/chrisegan22/ecommerce-infrastructure
 
 ---
 
-## Project Status
+## Learning Outcomes
 
-**Current Status:** In Development
+This project provided practical experience with:
 
-### Completed Milestones
+- Frontend Development
+- React Development
+- Backend API Development
+- Authentication and Authorisation
+- MongoDB Atlas
+- Docker Containerisation
+- Microsoft Azure
+- Linux Administration
+- Terraform
+- Infrastructure as Code
+- Cloud Networking
+- GitHub Actions
+- End-to-End Application Deployment
 
-- User Authentication
-- Shopping Cart
-- Persistent Cart
-- Checkout Flow
+---
 
-### Upcoming Milestones
+## Challenges and Lessons Learned
 
-- Order History
-- MongoDB Product API
-- Azure Deployment
+During development and deployment I gained hands-on experience troubleshooting:
+
+- Authentication Flows
+- React State Management
+- API Integration
+- Docker Containerisation
+- Linux Deployment
+- Azure Networking
+- MongoDB Atlas Connectivity
+- Environment Variables
+- Terraform Deployments
+- Infrastructure Configuration
+
+These challenges provided valuable real-world experience in software engineering, cloud deployment and DevOps practices.
+
+---
+
+## Current Status
+
+✅ Frontend Completed
+
+✅ Backend Completed
+
+✅ MongoDB Atlas Connected
+
+✅ Authentication Operational
+
+✅ Shopping Cart Functional
+
+✅ Order Management Functional
+
+✅ Azure Deployment Completed
+
+✅ Infrastructure Automated via Terraform
+
+✅ End-to-End Deployment Successful
+
+---
+
+## Future Improvements
+
+- Product Management Dashboard
+- Product Images Stored in Cloud Storage
+- Admin Portal
+- Payment Gateway Integration
+- Advanced Product Filtering
+- HTTPS Configuration
+- Custom Domain Name
+- Azure Container Apps Deployment
+- Kubernetes Deployment
+- Application Monitoring and Logging
+
+---
+
+## Project Repositories
+
+### Application Repository
+
+https://github.com/chrisegan22/ecommerce
+
+### Infrastructure Repository
+
+https://github.com/chrisegan22/ecommerce-infrastructure
+
+Together these repositories demonstrate the complete lifecycle of a cloud-hosted MERN application from application development to infrastructure provisioning and deployment.
+
+---
+
+## About Me
+
+This project was created as part of my practical learning journey into:
+
+- Software Development
+- Full-Stack Development
+- Cloud Engineering
+- DevOps
+- Azure
+- Terraform
+- Docker
+- Infrastructure Automation
+
+The project represents a complete end-to-end cloud deployment built through hands-on learning and experimentation.
+
+---
+
+## Connect
+
+GitHub:
+
+https://github.com/chrisegan22
+
+---
+
+## Disclaimer
+
+This repository is a personal learning and portfolio project created for educational and professional development purposes.
+
+No proprietary, confidential or employer-owned information is contained within this repository.
+
+---
+
+## License
+
+MIT License

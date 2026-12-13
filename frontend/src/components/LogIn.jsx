@@ -8,7 +8,7 @@ export const LogIn = ()=> {
     const [password, setPassword] = useState("");
 
     const onLogInClicked = async () => {
-    const response = await fetch("http://localhost:8080/api/sign-in", {
+    const response = await fetch("http://172.160.229.66:8080/api/sign-in", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

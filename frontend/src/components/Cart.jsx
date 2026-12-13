@@ -16,7 +16,7 @@ export const Cart = ({
         const userEmail = localStorage.getItem("email");
 
         const response = await fetch(
-            "http://localhost:8080/api/orders",
+            "http://172.160.229.66:8080/api/orders",
             {
                 method: "POST",
                 headers: {

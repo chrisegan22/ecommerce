@@ -15,7 +15,7 @@ export const SignUp = ()=>{
     const onSignUpClicked = async () => {
     console.log("Sign Up clicked");
 
-    const response = await fetch("http://localhost:8080/api/signup", {
+    const response = await fetch("http://172.160.229.66:8080/api/signup", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

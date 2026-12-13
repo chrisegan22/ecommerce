@@ -3,6 +3,8 @@ export const Cart = ({
     setCartItems,
     setOrderPlaced,
     setShowCart,
+    orders,
+    setOrders,
 }) => {
     return (
         <div
@@ -81,6 +83,13 @@ export const Cart = ({
                 style={{ marginLeft: "10px" }}
                 disabled={cartItems.length === 0}
                 onClick={() => {
+                    setOrders([
+                        ...orders,
+                        {
+                            items: cartItems,
+                            date: new Date().toLocaleString(),
+                        },
+                    ]);
                     setCartItems([]);
                     setOrderPlaced(true);
                     setShowCart(false);

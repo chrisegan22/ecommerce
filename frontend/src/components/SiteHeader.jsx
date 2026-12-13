@@ -5,7 +5,12 @@ import { SignUp } from "./SignUp";
 import { useState } from "react";
 import { Cart } from "./Cart";
 
-export const SiteHeader = ({ cartItems, setCartItems }) => {
+export const SiteHeader = ({
+    cartItems,
+    setCartItems,
+    orders,
+    setOrders,
+}) => {
     const token = localStorage.getItem("token");
     const firstName = localStorage.getItem("firstName");
     const [showCart, setShowCart] = useState(false);
@@ -61,6 +66,8 @@ export const SiteHeader = ({ cartItems, setCartItems }) => {
                     setCartItems={setCartItems}
                     setOrderPlaced={setOrderPlaced}
                     setShowCart={setShowCart}
+                    orders={orders}
+                    setOrders={setOrders}
                 />
             )}
         </Column>

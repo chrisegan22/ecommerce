@@ -33,7 +33,10 @@ export const ProductCard = ({ product, cartItems, setCartItems }) => {
                 )}
             </Row>
             <button
-                disabled={!availability}
+                disabled={
+                    !availability ||
+                    !localStorage.getItem("token")
+                }
                 onClick={() => {
                     setCartItems([...cartItems, product]);
                 }}

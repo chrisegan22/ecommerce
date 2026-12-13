@@ -49,7 +49,10 @@ export const SiteHeader = ({
                     gap: "10px",
                 }}
             >
-                <button onClick={() => setShowCart(!showCart)}>
+                <button
+                    disabled={!token}
+                    onClick={() => setShowCart(!showCart)}
+                >
                     🛒 {cartItems.length}
                 </button>
 

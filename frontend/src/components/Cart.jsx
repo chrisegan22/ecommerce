@@ -7,6 +7,12 @@ export const Cart = ({
     setOrders,
 }) => {
 
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        alert("Please log in before placing an order.");
+        return;
+    }
     const placeOrder = async () => {
         const total = cartItems.reduce(
             (total, item) => total + item.price,
